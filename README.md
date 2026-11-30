@@ -39,7 +39,7 @@ o erro (com a lista de caminhos tentados) volta na primeira chamada que precisar
 | `macos-x64` | `native/macos-x64/libfoguface.dylib` | — |
 | `macos-arm64` | `native/macos-arm64/libfoguface.dylib` | incluído |
 
-**Instalação** (Fogu 0.8.0+): `fogu add Edmilson-Soares/face-api@^0.2.0`. Os binários de `native/` vão
+**Instalação** (Fogu 0.8.7+): `fogu add Edmilson-Soares/face-api@^0.3.0`. Os binários de `native/` vão
 no repositório git, então a lib já funciona depois de instalada — sem Rust/cargo na máquina.
 
 Ordem de busca: o caminho passado a `load(path)`, a variável `FOGU_FACE_LIB`,
@@ -60,7 +60,7 @@ sh build.sh                  # Linux/macOS/WSL: o sistema atual
 sh build.sh all              # Linux x64/arm64 e macOS x64/arm64 (cargo-zigbuild + zig)
 ```
 
-## Callbacks do fogu:ffi (requer Fogu 0.8.0+)
+## Callbacks do fogu:ffi (requer Fogu 0.8.7+)
 
 A camada nativa usa `ffi.callback` (veja `_native.fg`, igual em todas as libs deste repositório):
 
@@ -131,6 +131,10 @@ Resultado com as fotos de `images/` (limiar 0.40):
 | foto de grupo (12 rostos) | Obama 0.70, Biden 0.45 | os outros 10: desconhecidos (≤ 0.14) |
 
 ## API Fogu
+
+Desde a 0.3.0 (Fogu 0.8.7+) a API tem **anotações de tipo** (`fn draw(input: str, output: str, faces: list | map, font: str = ""): (bool?, error)`):
+o Fogu verifica os argumentos e os retornos em cada chamada e o `fogu check` aponta os erros antes de rodar.
+Os exemplos usam a sintaxe nova do 0.8.7 (`const v, err = f()`, `c ? a : b`, `defer eng.close()`).
 
 `face.engine(options)` → `FaceEngine`. Opções: `det_model` (`"models/det_10g.onnx"`),
 `rec_model` (`"models/w600k_r50.onnx"`), `idle_timeout` (segundos sem uso até liberar

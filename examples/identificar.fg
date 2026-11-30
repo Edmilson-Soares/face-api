@@ -8,39 +8,38 @@ import fs from "fogu:fs"
 import path from "fogu:path"
 import system from "fogu:system"
 
-fn fail(msg) {
+fn fail(msg: str): nil {
     print("erro:", msg)
     system.exit(1)
 }
 
-fn round2(x) {
-    if x < 0 { return int(x * 100 - 0.5) / 100.0 }
-    return int(x * 100 + 0.5) / 100.0
+fn round2(x: float): float {
+    return x < 0 ? int(x * 100 - 0.5) / 100.0 : int(x * 100 + 0.5) / 100.0
 }
 
-const [eng, err] = face.engine()
+const eng, err = face.engine()
 if err != nil { fail(err.message) }
 
 // 1. Cadastro: uma foto por pessoa (dá para cadastrar várias do mesmo nome).
-const [gal, gerr] = face.gallery(eng)
+const gal, gerr = face.gallery(eng)
 if gerr != nil { fail(gerr.message) }
 for file in fs.list("images/gallery") {
     const name = path.stem(file)
-    const [n, eerr] = gal.enroll(name, `images/gallery/${file}`)
+    const n, eerr = gal.enroll(name, `images/gallery/${file}`)
     if eerr != nil { fail(`${file}: ${eerr.message}`) }
     print(`cadastrado: ${name} (${n} amostra)`)
 }
 
-const [_s, serr] = gal.save("out/galeria.json")
+const _s, serr = gal.save("out/galeria.json")
 if serr != nil { fail(serr.message) }
 
 // 2. Identificação: uma galeria recarregada do disco funciona igual.
-const [saved, lerr] = face.gallery(eng, "out/galeria.json")
+const saved, lerr = face.gallery(eng, "out/galeria.json")
 if lerr != nil { fail(lerr.message) }
 
 for file in fs.list("images/probe") {
     const input = `images/probe/${file}`
-    const [r, ierr] = saved.identify(input)
+    const r, ierr = saved.identify(input)
     if ierr != nil {
         print(`${file}: ${ierr.message}`)
         continue

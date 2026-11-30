@@ -5,7 +5,7 @@ import { test, expect } from "fogu:test"
 import face from "./face.fg"
 import fs from "fogu:fs"
 
-const [eng, engErr] = face.engine()
+const eng, engErr = face.engine()
 
 test("carrega a lib nativa e os modelos", (): error => {
     expect(face.version()?).toBe("0.1.0")
@@ -14,7 +14,7 @@ test("carrega a lib nativa e os modelos", (): error => {
 })
 
 test("modelo inexistente vira erro", (): error => {
-    const [e, err] = face.engine({ det_model: "models/nao_existe.onnx" })
+    const e, err = face.engine({ det_model: "models/nao_existe.onnx" })
     expect(e).toBeNil()
     expect(err.message).toContain("model not found")
     return nil
@@ -53,7 +53,7 @@ test("detectBytes e identifyBytes com uma imagem em memória", (): error => {
     const gal = face.gallery(eng)?
     const i = gal.identifyBytes(bytes(png))?
     expect(i.faces).toHaveLength(0)
-    const [_n, err] = gal.enrollBytes("ninguém", png)
+    const _n, err = gal.enrollBytes("ninguém", png)
     expect(err.message).toContain("no face")
     gal.close()
     return nil
@@ -120,10 +120,10 @@ test("limiar alto rejeita a correspondência", (): error => {
 })
 
 test("imagem sem rosto ou inválida", (): error => {
-    const [r, err] = eng.compare("images/gallery/obama.jpg", "nao_existe.jpg")
+    const r, err = eng.compare("images/gallery/obama.jpg", "nao_existe.jpg")
     expect(r).toBeNil()
     expect(err).not.toBeNil()
-    const [_d, berr] = eng.detectBytes("isto não é uma imagem")
+    const _d, berr = eng.detectBytes("isto não é uma imagem")
     expect(berr.message).toContain("decode image")
     return nil
 })

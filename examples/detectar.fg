@@ -7,23 +7,21 @@ import face from "../face.fg"
 import path from "fogu:path"
 import system from "fogu:system"
 
-let input = "images/probe/situation_room.jpg"
-if len(system.args) > 0 { input = system.args[0] }
+const input: str = len(system.args) > 0 ? system.args[0] : "images/probe/situation_room.jpg"
 
-fn fail(msg) {
+fn fail(msg: str): nil {
     print("erro:", msg)
     system.exit(1)
 }
 
-fn round2(x) {
-    if x < 0 { return int(x * 100 - 0.5) / 100.0 }
-    return int(x * 100 + 0.5) / 100.0
+fn round2(x: float): float {
+    return x < 0 ? int(x * 100 - 0.5) / 100.0 : int(x * 100 + 0.5) / 100.0
 }
 
-const [eng, err] = face.engine()
+const eng, err = face.engine()
 if err != nil { fail(err.message) }
 
-const [r, derr] = eng.detect(input)
+const r, derr = eng.detect(input)
 if derr != nil { fail(derr.message) }
 
 print(`${path.basename(input)} (${r.width}x${r.height}): ${len(r.faces)} rosto(s)`)
@@ -34,7 +32,7 @@ for i, f in r.faces {
 }
 
 const out = "out/detectar.jpg"
-const [_ok, werr] = face.draw(input, out, r.faces)
+const _ok, werr = face.draw(input, out, r.faces)
 if werr != nil { fail(werr.message) }
 print(`imagem anotada: ${out}`)
 eng.close()
